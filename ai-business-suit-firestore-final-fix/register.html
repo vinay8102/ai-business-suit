@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — AI Business Suit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-auth-page="true">
+  <div class="auth-layout">
+    <aside class="auth-hero grid-bg">
+      <canvas id="particleCanvas"></canvas>
+      <a class="brand" href="index.html"><span class="logo-mark"></span><span>AI Business Suit</span></a>
+      <div>
+        <div class="eyebrow"><span class="live-dot"></span>Start your SaaS workspace</div>
+        <h1><span class="gradient-text">Create your account</span> and run your business with AI.</h1>
+        <p>Register once and your CRM, HRMS, PMS, billing and analytics data will be stored in your Firebase workspace.</p>
+      </div>
+      <div class="auth-visual">
+        <div class="trust-row"><span><b class="check">✓</b> Email/Password</span><span><b class="check">✓</b> Firestore profile</span><span><b class="check">✓</b> Ready modules</span></div>
+      </div>
+    </aside>
+    <main class="auth-panel">
+      <section class="auth-card">
+        <h2>Create account</h2>
+        <p>Fill details and open the dashboard instantly.</p>
+        <div id="alreadyLoggedIn" class="hidden" style="margin-bottom:14px"><a class="btn btn-primary" href="dashboard.html">You are already logged in — open dashboard</a></div>
+        <form class="form" id="registerForm">
+          <div class="field"><label for="registerName">Full name</label><input class="input" id="registerName" type="text" placeholder="Your name" required /></div>
+          <div class="field"><label for="registerCompany">Company name</label><input class="input" id="registerCompany" type="text" placeholder="Your company" required /></div>
+          <div class="field"><label for="registerEmail">Email</label><input class="input" id="registerEmail" type="email" placeholder="you@company.com" required /></div>
+          <div class="field"><label for="registerPassword">Password</label><input class="input" id="registerPassword" type="password" placeholder="Minimum 6 characters" required minlength="6" /></div>
+          <div class="field"><label for="registerConfirm">Confirm password</label><input class="input" id="registerConfirm" type="password" placeholder="Repeat password" required minlength="6" /></div>
+          <button class="btn btn-primary" type="submit">Create Account</button>
+        </form>
+        <div class="auth-divider">or</div>
+        <button class="btn" style="width:100%" data-google-login>Continue with Google</button>
+        <p class="auth-meta">Already have an account? <a href="login.html">Login</a></p>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="assets/js/landing.js"></script>
+  <script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>

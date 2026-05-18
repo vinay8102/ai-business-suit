@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — AI Business Suit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-auth-page="true">
+  <div class="auth-layout">
+    <aside class="auth-hero grid-bg">
+      <canvas id="particleCanvas"></canvas>
+      <a class="brand" href="index.html"><span class="logo-mark"></span><span>AI Business Suit</span></a>
+      <div>
+        <div class="eyebrow"><span class="live-dot"></span>Secure enterprise login</div>
+        <h1><span class="gradient-text">Welcome back</span> to your business command center.</h1>
+        <p>Access CRM, HRMS, PMS, analytics, billing and the AI automation agent from one beautiful dashboard.</p>
+      </div>
+      <div class="auth-visual">
+        <div class="trust-row"><span><b class="check">✓</b> Firebase Auth</span><span><b class="check">✓</b> Google Login</span><span><b class="check">✓</b> Protected Dashboard</span></div>
+      </div>
+    </aside>
+    <main class="auth-panel">
+      <section class="auth-card">
+        <h2>Sign in</h2>
+        <p>Enter your email and password to continue.</p>
+        <form class="form" id="loginForm">
+          <div class="field"><label for="loginEmail">Email</label><input class="input" id="loginEmail" type="email" placeholder="you@company.com" required /></div>
+          <div class="field"><label for="loginPassword">Password</label><input class="input" id="loginPassword" type="password" placeholder="••••••••" required /></div>
+          <div class="inline-row"><label style="color:#94a3b8"><input type="checkbox" checked /> Remember me</label><a href="#" id="forgotPassword" style="color:#67e8f9;font-weight:800">Forgot password?</a></div>
+          <button class="btn btn-primary" type="submit">Login</button>
+        </form>
+        <div class="auth-divider">or</div>
+        <button class="btn" style="width:100%" data-google-login>Continue with Google</button>
+        <p class="auth-meta">No account? <a href="register.html">Create account</a></p>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="assets/js/landing.js"></script>
+  <script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>

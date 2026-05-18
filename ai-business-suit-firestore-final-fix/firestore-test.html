@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firestore Direct Test — AI Business Suit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    body{min-height:100vh;display:grid;place-items:center;background:#050816;color:white;font-family:Inter,system-ui,sans-serif;padding:24px}
+    .test-card{width:min(760px,100%);background:rgba(15,23,42,.9);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:28px;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+    pre{white-space:pre-wrap;background:#020617;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px;color:#bae6fd;max-height:360px;overflow:auto}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.row{grid-template-columns:1fr}}
+    input{width:100%;box-sizing:border-box}.ok{color:#86efac}.bad{color:#fecaca}
+  </style>
+</head>
+<body>
+  <main class="test-card">
+    <h1>Firestore Direct Test</h1>
+    <p>This page bypasses the dashboard and writes directly to your logged-in user path.</p>
+    <div class="row">
+      <input class="input" id="email" type="email" placeholder="Registered email" />
+      <input class="input" id="password" type="password" placeholder="Password" />
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0">
+      <button class="btn btn-primary" id="testBtn">Login and Write Firestore Test Data</button>
+      <a class="btn" href="dashboard.html">Open Dashboard</a>
+      <a class="btn" href="register.html">Register</a>
+    </div>
+    <pre id="log">Ready. Use an account created in Firebase Authentication.</pre>
+  </main>
+
+  <script type="module">
+    import { auth, db } from './assets/js/firebase-config.js';
+    import { signInWithEmailAndPassword, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+    import { doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+
+    const logBox = document.querySelector('#log');
+    const log = (msg, obj) => {
+      logBox.textContent += `\n${msg}` + (obj ? `\n${JSON.stringify(obj, null, 2)}` : '');
+      logBox.scrollTop = logBox.scrollHeight;
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) log(`Already logged in: ${user.email} (${user.uid})`);
+    });
+
+    document.querySelector('#testBtn').addEventListener('click', async () => {
+      logBox.textContent = 'Starting test...';
+      try {
+        const email = document.querySelector('#email').value.trim();
+        const password = document.querySelector('#password').value;
+        let user = auth.currentUser;
+        if (!user) {
+          if (!email || !password) throw new Error('Enter registered email and password.');
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          user = cred.user;
+        }
+        await user.getIdToken(true);
+        log('Auth OK', { uid: user.uid, email: user.email, projectId: db.app.options.projectId });
+
+        await setDoc(doc(db, 'users', user.uid), {
+          uid: user.uid,
+          email: user.email,
+          testUpdatedAt: serverTimestamp(),
+          source: 'firestore-test.html'
+        }, { merge: true });
+        log(`Wrote users/${user.uid}`);
+
+        const collections = ['leads','customers','employees','leaveRequests','projects','tasks','invoices','reports','activities'];
+        for (const name of collections) {
+          await setDoc(doc(db, 'users', user.uid, name, '_init'), {
+            _system: true,
+            collection: name,
+            createdAt: serverTimestamp(),
+            source: 'firestore-test.html'
+          }, { merge: true });
+        }
+        log('Created _init docs for all module collections.');
+
+        await setDoc(doc(db, 'users', user.uid, 'leads', 'firestore-test-lead'), {
+          name: 'Firestore Test Lead',
+          company: 'AI Business Suit Test',
+          email: 'test@example.com',
+          phone: '0000000000',
+          value: 9999,
+          stage: 'New',
+          source: 'Direct Test',
+          score: 88,
+          notes: 'This proves Firestore write works.',
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        log(`Wrote users/${user.uid}/leads/firestore-test-lead`);
+
+        await setDoc(doc(db, 'users', user.uid, 'activities', 'firestore-test'), {
+          type: 'Debug',
+          text: 'Firestore direct test passed',
+          at: new Date().toLocaleString(),
+          createdAt: serverTimestamp()
+        }, { merge: true });
+        log(`Wrote users/${user.uid}/activities/firestore-test`);
+        log('SUCCESS. Refresh Firebase Console → Firestore Database → Data.', { className: 'ok' });
+      } catch (error) {
+        console.error(error);
+        log('FAILED', { code: error.code, message: error.message, stack: error.stack });
+      }
+    });
+  </script>
+</body>
+</html>

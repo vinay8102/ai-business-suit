@@ -1,0 +1,76 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read, create, update, delete: if isOwner(userId);
+
+      match /leads/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /customers/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /employees/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /leaveRequests/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /projects/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /tasks/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /invoices/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /reports/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /activities/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /subscriptions/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /analytics/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /workflows/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /aiChats/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /messages/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+      match /notifications/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+
+      match /{collectionName}/{docId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+
+      match /{collectionName}/{docId}/{nested=**} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

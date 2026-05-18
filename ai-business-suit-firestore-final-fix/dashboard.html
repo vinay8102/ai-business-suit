@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — AI Business Suit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html"><span class="logo-mark"></span><span>AI Business Suit</span></a>
+      <div class="workspace"><small>Workspace</small><strong id="workspaceName">Loading...</strong></div>
+      <nav class="nav-list" id="sideNav">
+        <button class="nav-item active" data-view="overview">🏠 Overview</button>
+        <button class="nav-item" data-view="ai">🤖 AI Agent</button>
+        <button class="nav-item" data-view="crm">🧲 CRM</button>
+        <button class="nav-item" data-view="hrms">👥 HRMS</button>
+        <button class="nav-item" data-view="projects">🚀 PMS</button>
+        <button class="nav-item" data-view="analytics">📊 Analytics</button>
+        <button class="nav-item" data-view="billing">💳 Billing</button>
+        <button class="nav-item" data-view="settings">⚙️ Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="btn primary" data-action="seed-data">✨ Seed Sample Data</button>
+        <div class="user-card"><span class="avatar" id="userAvatar">AI</span><span class="meta"><b id="userName">User</b><small id="userEmail">Loading...</small></span></div>
+        <button class="btn danger" id="logoutBtn">Logout</button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div class="top-title"><h1 id="viewTitle">Overview</h1><p id="viewSubtitle">Your AI powered business command center</p></div>
+        <form class="command" id="quickCommandForm">
+          <input id="quickCommand" placeholder="Ask AI: summarize leads, create report, list overdue invoices..." />
+          <button type="submit">↵</button>
+        </form>
+      </header>
+      <section class="content" id="appContent">
+        <div class="grid cols-4">
+          <div class="card kpi"><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:45%;height:30px;margin-top:14px"></div></div>
+          <div class="card kpi"><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:45%;height:30px;margin-top:14px"></div></div>
+          <div class="card kpi"><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:45%;height:30px;margin-top:14px"></div></div>
+          <div class="card kpi"><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:45%;height:30px;margin-top:14px"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script type="module" src="assets/js/dashboard.js"></script>
+</body>
+</html>
